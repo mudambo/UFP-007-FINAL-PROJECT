@@ -50,3 +50,42 @@ class Device:
         return text    
 
 
+
+
+class sensor(Device):
+    """A temperature sensor device. Needs attention if it is too hot"""
+   
+    MAX_SAFE_TEMP = 35.0
+
+    def __init__(self, device_id , name , location , temperature):
+        super().__init__(device_id, name, location)
+        self.__temperature = 0.0
+        self.set_temperature(temperature)
+
+    def get_temperature(self):
+        return self.__temperature
+
+    def set_temperature(self, temperature):
+        try:
+            temperature = float(temperature)
+        except (ValueError, TypeError):
+            raise ValueError("Temperature must be a number.")
+        if temperature < -40 or temperature > 120:
+            raise ValueError("Temperature must be between -40 and 120 degrees Celsius.")
+        self.__temperature = temperature
+
+    def get_type(self):
+        return "Sensor"
+
+    def needs_attention(self):
+        if self.__temperature > self.MAX_SAFE_TEMP:
+            return f"Too hot ({self.__temperature}°C)"
+        return ""
+
+    def get_extra_value(self):
+        return str(self.__temperature)
+
+    def describe(self):
+        return super().describe() + f" | Temp: {self.__temperature}°C"
+    
+
