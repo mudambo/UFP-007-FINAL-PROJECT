@@ -32,3 +32,21 @@ class Device:
         if location == "":
             raise ValueError("Location cannot be empty.")
         self.__location = location
+    
+    # Methods that child classes override (polymorphism) 
+    def get_type(self):
+        return "Device"
+
+    def needs_attention(self):
+        """Returns a message if the device needs attention, otherwise an empty string."""
+        return ""
+
+    def get_extra_value(self):
+        """The special value of each device type, used when saving to file."""
+        return ""
+
+    def describe(self):
+        text = f"[{self.get_id()}] {self.get_type():<8} | {self.get_name():<15} | {self.get_location():<12}"
+        return text    
+
+
