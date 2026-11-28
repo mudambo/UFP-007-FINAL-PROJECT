@@ -162,6 +162,22 @@ class Computer(Device):
     def describe(self):
         status = "Online" if self.__online else "Offline"
         return super().describe() + f" | Status: {status}"
+
+
+def create_device(device_type, device_id, name, location, extra):  
+    """Builds the right kind of device from it type name. Returns the new object""" 
+
+    device_type = device_type.strip().lower()
+    if device_type == "sensor":
+        return sensor(device_id, name, location, extra)     
+    elif device_type == "printer":
+        return Printer(device_id, name, location, extra)
+    elif device_type == "computer":
+        return Computer(device_id, name, location, extra)
+    else:
+        raise ValueError( "Unknown device type:" + device_type)
+    
+         
         
 
     
