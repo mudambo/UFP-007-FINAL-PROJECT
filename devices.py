@@ -87,5 +87,42 @@ class sensor(Device):
 
     def describe(self):
         return super().describe() + f" | Temp: {self.__temperature}°C"
-    
 
+    
+class Printer(Device):
+
+    """A printer device. Needs attention if toner level is low."""
+
+    LOW_TONER = 20 
+
+    def __init__(self, device_id, name, location, toner):
+        super().__init__(device_id, name, location)
+        self.__toner = 0
+        self.set_toner(toner)
+
+    def get_toner(self):
+        return self.__toner
+
+    def set_toner(self, toner):
+        try:
+            toner = int(toner)
+        except (ValueError, TypeError):
+            raise ValueError("Toner level must be an Whole Number.")
+        if toner < 0 or toner > 100:
+            raise ValueError("Toner level must be between 0 and 100.")
+        self.__toner = toner
+
+    def get_type(self):
+        return "Printer"
+
+    def needs_attention(self):
+        if self.__toner < self.LOW_TONER:
+            return f"Low toner ({self.__toner}%)"
+        return ""
+
+    def get_extra_value(self):
+        return str(self.__toner)
+
+    def describe(self):
+        return super().describe() + f" | Toner: {self.__toner}%"
+    
