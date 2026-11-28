@@ -125,4 +125,43 @@ class Printer(Device):
 
     def describe(self):
         return super().describe() + f" | Toner: {self.__toner}%"
+
+class Computer(Device):
+    """A computer device. Needs attention if it is Offline."""
+    
+    def __init__(self, device_id, name, location, status):
+        super().__init__(device_id, name, location)
+        self.__status = True
+        self.set_status(online )
+
+    def get_status(self):
+        return self.__online 
+
+    def set_status(self , online):
+        if isinstance(online, str):
+            online = online.strip().lower()
+            if online in ("yes" , "y" , "true" , "1"):
+                online = True
+            elif online in ("no" , "n" , "false" , "0"):
+                online = False    
+            else:
+                raise ValueError("Online must be yes or no .")
+        self.__online = online
+
+    def get_type(self):
+        return "Computer"
+
+    def needs_attention(self):
+        if not self.__init__:
+            return "Computer is Offline"
+        return ""
+
+    def get_extra_value(self):
+        return "yes" if self.__online else "no"
+
+    def describe(self):
+        status = "Online" if self.__online else "Offline"
+        return super().describe() + f" | Status: {status}"
+        
+
     
