@@ -1,0 +1,7 @@
+type,id,name,location,extra
+Sensor,S01,Lab Temp Sensor,Room 101,24.5
+Sensor,S02,Server Room Sensor,Room B02,41.0
+Printer,P01,Library Printer,Library,65
+Printer,P02,Office Printer,Room 205,8
+Computer,C01,Lab PC 1,Room 101,yes
+Computer,C02,Reception PC,Front Desk,no
