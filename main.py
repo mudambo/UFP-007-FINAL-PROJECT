@@ -69,6 +69,28 @@ def view_devices(devices):
     for device in devices.values():
         print(device.describe())
 
+
+
+def search_devices(devices, keyword):
+    """Returns a list of devices whose ID, name, location or type contains the keyword."""
+    keyword = keyword.lower()
+    results = []
+    for device in devices.values():
+        text = (device.get_id() + device.get_name() + device.get_location() + device.get_type()).lower()
+        if keyword in text:
+            results.append(device)
+    return results
+
+
+def get_attention_list(devices):
+    """Returns a list of (device, problem) for devices that need attention."""
+    problems = []
+    for device in devices.values():
+        problem = device.needs_attention()  # each class answers in its own way
+        if problem != "":
+            problems.append((device, problem))
+    return problems        
+
 # Main program
 
 def show_menu():
@@ -94,6 +116,19 @@ def main():
                 save_devices(devices, DATA_FILE)
         elif choice == "2":
             view_devices(devices)
+        elif choice == "4":
+            keyword = ask_text("Search for: ")
+            results = search_devices(devices, keyword)
+            if len(results) == 0:
+                print("No matches.")
+            for device in results:
+                print(device.describe())
+        elif choice == "5":
+            problems = get_attention_list(devices)
+            if len(problems) == 0:
+                print("All devices are OK.")
+            for device, problem in problems:
+                print(f"!! {device.get_id()} {device.get_name()} ({device.get_location()}): {problem}")
         elif choice == "0":
             save_devices(devices, DATA_FILE)
             print("Data saved. Goodbye!")
