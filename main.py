@@ -38,6 +38,36 @@ def extra_prompt(device_type):
 
 # Menu actions
 
+def add_device(devices):
+    """Asks the user for details and adds a new device. Returns True if added."""
+    device_type = ask_choice("Type (sensor/printer/computer): ", ["sensor", "printer", "computer"])
+    device_id = ask_text("Device ID (e.g. S01): ").upper()
+    if device_id in devices:
+        print("A device with that ID already exists.")
+        return False
+    name = ask_text("Name: ")
+    location = ask_text("Location (e.g. Room 101): ")
+
+    while True:
+        extra = input(extra_prompt(device_type))
+        try:
+            device = create_device(device_type, device_id, name, location, extra)
+            break
+        except ValueError as error:
+            print("Invalid value:", error)
+
+    devices[device_id] = device
+    print("Device added.")
+    return True
+
+
+def view_devices(devices):
+    """Prints every device."""
+    if len(devices) == 0:
+        print("No devices yet.")
+        return
+    for device in devices.values():
+        print(device.describe())
 
 # Main program
 
@@ -59,7 +89,12 @@ def main():
         show_menu()
         choice = input("Choose an option: ").strip()
 
-        if choice == "0":
+        if choice == "1":
+            if add_device(devices):
+                save_devices(devices, DATA_FILE)
+        elif choice == "2":
+            view_devices(devices)
+        elif choice == "0":
             save_devices(devices, DATA_FILE)
             print("Data saved. Goodbye!")
             break
