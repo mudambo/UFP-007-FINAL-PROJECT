@@ -17,3 +17,24 @@ def save_devices(devices, filename):
     except OSError:
         print("Error: could not save the file.")
         return False
+    
+
+def load_devices(filename):
+    """Reads devices from the CSV file. Returns a dictionary {id: device}."""
+    devices = {}
+    if not os.path.exists(filename):
+        return devices  # first run, no file yet
+
+    try:
+        with open(filename, "r", newline="") as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                try:
+                    device = create_device(row["type"], row["id"], row["name"],
+                                           row["location"], row["extra"])
+                    devices[device.get_id()] = device
+                except (ValueError, KeyError, TypeError):
+                    print("Skipping a bad line in the file:", row)
+    except OSError:
+        print("Error: could not read the file.")
+    return devices
