@@ -132,7 +132,7 @@ class Computer(Device):
     def __init__(self, device_id, name, location, status):
         super().__init__(device_id, name, location)
         self.__status = True
-        self.set_status(online )
+        self.set_status("online")
 
     def get_status(self):
         return self.__online 
