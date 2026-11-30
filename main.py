@@ -1,7 +1,7 @@
 
 from devices import create_device
 import devices
-from storage import save_devices, load_devices
+from storage import save_devices, load_devices 
 
 DATA_FILE = "devices.csv"
 
@@ -89,7 +89,41 @@ def get_attention_list(devices):
         problem = device.needs_attention()  # each class answers in its own way
         if problem != "":
             problems.append((device, problem))
-    return problems        
+    return problems 
+
+
+
+def update_device(devices):
+    """Lets the user change a device's name, location or special value. Returns True if changed."""
+    device_id = ask_text("Enter the ID of the device to update: ").upper()
+    if device_id not in devices:
+        print("Device not found.")
+        return False
+
+    device = devices[device_id]
+    print("Current:", device.describe())
+    print("1. Name   2. Location   3. Reading (temp / toner / online)")
+    choice = ask_choice("What do you want to change? ", ["1", "2", "3"])
+
+    try:
+        if choice == "1":
+            device.set_name(input("New name: "))
+        elif choice == "2":
+            device.set_location(input("New location: "))
+        else:
+            value = input(extra_prompt(device.get_type().lower()))
+            if device.get_type() == "Sensor":
+                device.set_temperature(value)
+            elif device.get_type() == "Printer":
+                device.set_toner(value)
+            else:
+                device.set_online(value)
+    except ValueError as error:
+        print("Not updated:", error)
+        return False
+
+    print("Updated:", device.describe())
+    return True       
 
 # Main program
 
@@ -116,6 +150,9 @@ def main():
                 save_devices(devices, DATA_FILE)
         elif choice == "2":
             view_devices(devices)
+        elif choice == "3":
+            if update_device(devices):
+                save_devices(devices, DATA_FILE)    
         elif choice == "4":
             keyword = ask_text("Search for: ")
             results = search_devices(devices, keyword)
