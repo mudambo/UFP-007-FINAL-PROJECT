@@ -10,11 +10,11 @@ A Python program that keeps track of devices in a campus building
 
 
 
-\- A sensor needs attention when it is hotter than 35 C.
+ A sensor needs attention when it is hotter than 35 C.
 
-\- A printer needs attention when its toner is below 20%.
+ A printer needs attention when its toner is below 20%.
 
-\- A computer needs attention when it is offline.
+ A computer needs attention when it is offline.
 
 
 
@@ -22,7 +22,7 @@ How to run
 
 
 
-&#x20;   python main.py
+python main.py
 
 
 
