@@ -117,7 +117,7 @@ def update_device(devices):
             elif device.get_type() == "Printer":
                 device.set_toner(value)
             else:
-                device.set_online(value)
+                device.set_status(value)
     except ValueError as error:
         print("Not updated:", error)
         return False
